@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "keywordsmith"
+version = "0.1.0"
+description = "Open-source SEO keyword finder that turns product information into ranked keywords using an agentic LangGraph workflow, LangChain, and a local Chroma vector store. Powered by the HuggingFace Inference API (no local GPU required)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Brightmindworks" }]
+keywords = ["seo", "keywords", "langchain", "langgraph", "chroma", "fastapi", "huggingface"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Framework :: FastAPI",
+]
+
+dependencies = [
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "langchain>=0.2.0",
+    "langchain-core>=0.2.0",
+    "langchain-huggingface>=0.1.0",
+    "huggingface-hub>=0.25.0",
+    "langgraph>=0.1.0",
+    "chromadb>=0.5.0",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/brightmindworks/seo-keyword-agent-hf"
+Repository = "https://github.com/brightmindworks/seo-keyword-agent-hf"
+Issues = "https://github.com/brightmindworks/seo-keyword-agent-hf/issues"
+
+[project.scripts]
+keywordsmith = "keywordsmith.api.main:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/keywordsmith"]
+artifacts = ["src/keywordsmith/web/*"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/keywordsmith/web" = "keywordsmith/web"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# FastAPI uses `Depends(...)` in argument defaults by design.
+"src/keywordsmith/api/routes.py" = ["B008"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
